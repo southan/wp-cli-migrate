@@ -1,0 +1,37 @@
+{
+	"name": "southan/wp-cli-migrate",
+	"description": "WordPress migration tools for WP-CLI.",
+	"license": "GPL-3.0-or-later",
+	"type": "wp-cli-package",
+	"authors": [
+		{
+			"name": "Alex Southan",
+			"homepage": "https://southan.dev"
+		}
+	],
+	"homepage": "https://github.com/southan/wp-cli-migrate",
+	"require": {
+		"php": ">=8.0",
+		"southan/wp-cli": "dev-main",
+		"wp-cli/wp-cli": "^2.12"
+	},
+	"autoload": {
+		"psr-4": {
+			"WP_CLI_Migrate\\": "src/"
+		},
+		"files": [
+			"wp-cli-migrate.php",
+			"wp-cli-migrate-db.php"
+		]
+	},
+	"extra": {
+		"commands": [
+			"pull",
+			"push",
+			"db pull",
+			"db push",
+			"db migrate url",
+			"db migrate prefix"
+		]
+	}
+}
