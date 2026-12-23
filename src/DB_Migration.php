@@ -39,9 +39,9 @@ class DB_Migration {
 		$other_args = \array_diff_key( $assoc_args, $this->args, $this->export_args, $this->import_args );
 
 		foreach ( $other_args as $key => $value ) {
-			if ( \str_starts_with( 'export-', $key ) ) {
+			if ( \str_starts_with( $key, 'export-' ) ) {
 				$this->export_args[ substr( $key, 7 ) ] = $value;
-			} elseif ( \str_starts_with( 'import-', $key ) ) {
+			} elseif ( \str_starts_with( $key, 'import-' ) ) {
 				$this->import_args[ \substr( $key, 7 ) ] = $value;
 			} else {
 				$this->export_args[ $key ] ??= $value;
